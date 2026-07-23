@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أمنياتنا يا ملك 🌟</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400;1,700&family=Amiri:ital,wght@0,400;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&display=swap');
+
+:root{
+  --black:#04060d; --gold:#c9a84c; --gold2:#e8d08a;
+  --rose:#c96b8a; --rose2:#f0aac4;
+  --cream:#f0e8dc; --muted:rgba(240,232,220,0.38);
+  --border:rgba(201,168,76,0.16);
+  --cat-travel:rgba(80,160,255,0.15);
+  --cat-moment:rgba(180,140,255,0.15);
+  --cat-future:rgba(240,170,196,0.15);
+  --cat-simple:rgba(200,160,80,0.15);
+  --cat-dream:rgba(240,220,100,0.15);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{height:100%;}
+body{
+  min-height:100vh;
+  background:radial-gradient(ellipse at 50% 0%,#0c1228 0%,#04060d 65%);
+  font-family:'Cormorant Garamond',serif;
+  color:var(--cream);
+  display:flex;flex-direction:column;align-items:center;
+  overflow-x:hidden;padding:28px 16px 70px;position:relative;
+}
+
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.neb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(100px);}
+.neb-1{width:600px;height:400px;top:-160px;left:-200px;background:radial-gradient(ellipse,rgba(15,35,110,0.22),transparent);opacity:.5;}
+.neb-2{width:520px;height:380px;bottom:-130px;right:-160px;background:radial-gradient(ellipse,rgba(120,30,70,0.18),transparent);opacity:.45;}
+
+.page{position:relative;z-index:1;width:100%;max-width:720px;display:flex;flex-direction:column;align-items:center;}
+
+.header{text-align:center;margin-bottom:32px;animation:fadeUp 1s ease forwards;opacity:0;}
+.eyebrow{font-size:.6rem;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);opacity:.7;display:block;margin-bottom:8px;}
+.title{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,6vw,3.8rem);font-style:italic;font-weight:700;background:linear-gradient(145deg,var(--gold2) 0%,var(--cream) 45%,var(--rose2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;margin-bottom:8px;}
+.header-sub{font-family:'Amiri',serif;font-size:clamp(.9rem,2.4vw,1.1rem);color:var(--muted);direction:rtl;}
+
+.sync-note{font-size:.6rem;letter-spacing:.1em;color:rgba(240,232,220,.3);margin-top:10px;direction:rtl;}
+.sync-note.err{color:rgba(240,120,120,.6);}
+
+.add-wrap{width:100%;max-width:560px;margin-bottom:36px;animation:fadeUp 1.3s ease forwards;opacity:0;}
+.add-card{
+  background:rgba(255,255,255,0.025);
+  border:1px solid var(--border);
+  backdrop-filter:blur(14px);
+  position:relative;
+  box-shadow:0 0 0 1px rgba(255,255,255,.03),0 30px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.04);
+}
+.add-card::before,.add-card::after{content:'';position:absolute;width:12px;height:12px;border-color:rgba(201,168,76,.2);border-style:solid;}
+.add-card::before{top:7px;left:7px;border-width:1px 0 0 1px;}
+.add-card::after{bottom:7px;right:7px;border-width:0 1px 1px 0;}
+.add-card-inner{padding:20px 22px;}
+
+#wish-cat{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  color:var(--cream);font-family:'Cormorant Garamond',serif;
+  font-size:.8rem;letter-spacing:.12em;
+  padding:7px 12px;cursor:pointer;
+  outline:none;margin-bottom:12px;width:100%;
+  transition:border-color .3s ease;
+  -webkit-appearance:none;
+}
+#wish-cat:focus{border-color:rgba(201,168,76,.35);}
+#wish-cat option{background:#0d1530;color:var(--cream);}
+
+#wish-input{
+  width:100%;background:transparent;border:none;outline:none;
+  font-family:'Amiri',serif;
+  font-size:clamp(1.05rem,2.7vw,1.22rem);
+  line-height:1.85;color:rgba(240,232,220,.88);
+  direction:rtl;text-align:right;
+  resize:none;caret-color:var(--rose2);
+}
+#wish-input::placeholder{color:rgba(240,232,220,.2);font-style:italic;}
+#wish-input:disabled{opacity:.4;}
+
+.add-footer{display:flex;justify-content:space-between;align-items:center;margin-top:12px;}
+.char-c{font-size:.55rem;letter-spacing:.15em;color:rgba(240,232,220,.22);direction:ltr;}
+#char-n{color:rgba(201,168,76,.5);}
+
+.add-btn{
+  background:transparent;border:1px solid rgba(201,168,76,.32);
+  color:var(--cream);font-family:'Cormorant Garamond',serif;
+  font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;
+  padding:9px 24px;cursor:pointer;
+  position:relative;overflow:hidden;transition:all .3s ease;
+}
+.add-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(201,168,76,.1),transparent);transition:left .5s;}
+.add-btn:hover::before{left:100%;}
+.add-btn:hover{border-color:rgba(201,168,76,.65);color:var(--gold2);}
+.add-btn:active{transform:scale(.96);}
+.add-btn:disabled{opacity:.4;cursor:default;}
+
+.wishes-grid{
+  width:100%;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));
+  gap:14px;
+  margin-bottom:32px;
+}
+
+.wish-card{
+  background:rgba(255,255,255,0.025);
+  border:1px solid var(--border);
+  backdrop-filter:blur(10px);
+  padding:22px 20px 18px;
+  position:relative;
+  animation:cardIn .6s cubic-bezier(.34,1.56,.64,1) forwards;
+  opacity:0;
+  transform:translateY(16px) scale(.96);
+  transition:border-color .3s ease,box-shadow .3s ease;
+}
+@keyframes cardIn{to{opacity:1;transform:translateY(0) scale(1);}}
+.wish-card:hover{border-color:rgba(201,168,76,.3);box-shadow:0 8px 30px rgba(0,0,0,.3);}
+.wish-card::before,.wish-card::after{content:'';position:absolute;width:10px;height:10px;border-style:solid;}
+.wish-card::before{top:6px;left:6px;border-width:1px 0 0 1px;}
+.wish-card::after{bottom:6px;right:6px;border-width:0 1px 1px 0;}
+
+.wish-card[data-cat="travel"]{border-color:rgba(80,160,255,.18);background:rgba(80,160,255,.04);}
+.wish-card[data-cat="travel"]::before,.wish-card[data-cat="travel"]::after{border-color:rgba(80,160,255,.3);}
+.wish-card[data-cat="moment"]{border-color:rgba(180,140,255,.18);background:rgba(180,140,255,.04);}
+.wish-card[data-cat="moment"]::before,.wish-card[data-cat="moment"]::after{border-color:rgba(180,140,255,.3);}
+.wish-card[data-cat="future"]{border-color:rgba(240,170,196,.2);background:rgba(240,170,196,.04);}
+.wish-card[data-cat="future"]::before,.wish-card[data-cat="future"]::after{border-color:rgba(240,170,196,.3);}
+.wish-card[data-cat="simple"]{border-color:rgba(200,160,80,.18);background:rgba(200,160,80,.04);}
+.wish-card[data-cat="simple"]::before,.wish-card[data-cat="simple"]::after{border-color:rgba(200,160,80,.3);}
+.wish-card[data-cat="dream"]{border-color:rgba(240,220,100,.18);background:rgba(240,220,100,.04);}
+.wish-card[data-cat="dream"]::before,.wish-card[data-cat="dream"]::after{border-color:rgba(240,220,100,.3);}
+
+.wish-cat-tag{font-size:.52rem;letter-spacing:.25em;text-transform:uppercase;opacity:.65;margin-bottom:10px;display:block;}
+.wish-card[data-cat="travel"] .wish-cat-tag{color:#80c0ff;}
+.wish-card[data-cat="moment"] .wish-cat-tag{color:#c0a0ff;}
+.wish-card[data-cat="future"] .wish-cat-tag{color:var(--rose2);}
+.wish-card[data-cat="simple"] .wish-cat-tag{color:var(--gold2);}
+.wish-card[data-cat="dream"] .wish-cat-tag{color:#f0dc64;}
+
+.wish-icon{font-size:1.4rem;display:block;margin-bottom:10px;}
+
+.wish-text{
+  font-family:'Amiri',serif;
+  font-size:clamp(1rem,2.6vw,1.18rem);
+  line-height:1.95;
+  color:rgba(240,232,220,.88);
+  direction:rtl;text-align:right;
+  margin-bottom:14px;
+  white-space:pre-wrap;
+}
+
+.wish-footer{display:flex;justify-content:space-between;align-items:center;}
+.wish-date{font-size:.52rem;letter-spacing:.15em;color:rgba(240,232,220,.2);direction:ltr;}
+.wish-delete{background:transparent;border:none;color:rgba(240,232,220,.15);cursor:pointer;font-size:.75rem;transition:color .3s;padding:0;}
+.wish-delete:hover{color:rgba(240,100,100,.5);}
+
+.wish-card:hover .wish-icon{animation:starPulse .6s ease-in-out infinite alternate;}
+@keyframes starPulse{from{transform:scale(1);}to{transform:scale(1.2);filter:drop-shadow(0 0 6px currentColor);}}
+
+.counter-wrap{display:flex;align-items:baseline;gap:8px;margin-bottom:8px;animation:fadeUp 2s ease forwards;opacity:0;}
+.counter-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-style:italic;color:var(--gold2);}
+.counter-lbl{font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);}
+
+.empty-state{
+  text-align:center;padding:50px 20px;
+  color:rgba(240,232,220,.2);
+  font-family:'Amiri',serif;font-size:1.05rem;font-style:italic;direction:rtl;
+  grid-column:1/-1;
+}
+
+.footer{font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(240,232,220,.08);animation:fadeUp 2.3s ease forwards;opacity:0;}
+
+.float-p{position:fixed;bottom:-30px;pointer-events:none;z-index:999;animation:floatUp linear forwards;}
+@keyframes floatUp{from{transform:translateY(0) rotate(0);opacity:.9;}to{transform:translateY(-105vh) rotate(15deg);opacity:0;}}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+<div class="neb neb-1"></div>
+<div class="neb neb-2"></div>
+
+<div class="page">
+
+  <header class="header">
+    <span class="eyebrow">مازن & ملك</span>
+    <h1 class="title">أمنياتنا 🌟</h1>
+    <p class="header-sub">كل حاجة بتمنياها مع بعض… مكتوبة هنا</p>
+    <p class="sync-note" id="sync-note">بيتحمّل…</p>
+  </header>
+
+  <div class="add-wrap">
+    <div class="add-card">
+      <div class="add-card-inner">
+        <select id="wish-cat">
+          <option value="travel">✈️ سفر</option>
+          <option value="moment">🌙 لحظة</option>
+          <option value="future" selected>💗 مستقبل</option>
+          <option value="simple">☕ بسيطة</option>
+          <option value="dream">⭐ حلم</option>
+        </select>
+        <textarea id="wish-input" placeholder="اكتبوا أمنية مع بعض…" maxlength="150" rows="2" disabled></textarea>
+        <div class="add-footer">
+          <span class="char-c"><span id="char-n">0</span>/150</span>
+          <button class="add-btn" id="add-btn" disabled>✦ أضيفي</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wishes-grid" id="wishes-grid"></div>
+
+  <div class="counter-wrap">
+    <span class="counter-num" id="wish-count">0</span>
+    <span class="counter-lbl">أمنية مكتوبة</span>
+  </div>
+
+  <p class="footer">مازن & ملك — دايماً مع بعض 💗</p>
+</div>
+
+<script>
+// ── BG CANVAS ──
+const bgC=document.getElementById('bg-canvas'),bgX=bgC.getContext('2d');
+function resizeBg(){bgC.width=innerWidth;bgC.height=innerHeight;}
+resizeBg();window.addEventListener('resize',resizeBg);
+const pts=Array.from({length:55},()=>({x:Math.random(),y:Math.random(),r:Math.random()*.7+.15,vx:(Math.random()-.5)*.12,vy:(Math.random()-.5)*.12,a:Math.random(),da:(Math.random()-.5)*.006,c:Math.random()>.5?'201,168,76':'201,107,138'}));
+function drawBg(){const W=bgC.width,H=bgC.height;bgX.clearRect(0,0,W,H);pts.forEach(p=>{p.x+=p.vx/W;p.y+=p.vy/H;p.a+=p.da;if(p.a<.05||p.a>.82)p.da*=-1;if(p.x<0)p.x=1;if(p.x>1)p.x=0;if(p.y<0)p.y=1;if(p.y>1)p.y=0;const px=p.x*W,py=p.y*H,g=bgX.createRadialGradient(px,py,0,px,py,p.r*6);g.addColorStop(0,`rgba(${p.c},${p.a})`);g.addColorStop(1,`rgba(${p.c},0)`);bgX.beginPath();bgX.arc(px,py,p.r*6,0,Math.PI*2);bgX.fillStyle=g;bgX.fill();});requestAnimationFrame(drawBg);}
+drawBg();
+
+// ── CATEGORY CONFIG ──
+const CAT = {
+  travel:  { icon:'✈️', label:'سفر' },
+  moment:  { icon:'🌙', label:'لحظة' },
+  future:  { icon:'💗', label:'مستقبل' },
+  simple:  { icon:'☕', label:'بسيطة' },
+  dream:   { icon:'⭐', label:'حلم' },
+};
+
+// ── DEFAULT WISHES ──
+const DEFAULT_WISHES = [
+  { cat:'travel',  text:'نسافر مع بعض لأي مكان… حتى لو قريب.' },
+  { cat:'moment',  text:'نقعد مع بعض من غير ما نتكلم… بس نحس بوجود بعض.' },
+  { cat:'future',  text:'بيت فيه ضحكتنا وسكوتنا مع بعض.' },
+  { cat:'simple',  text:'نشرب قهوة مع بعض وقت الصبح من غير عجلة.' },
+  { cat:'dream',   text:'نشوف الفجر مع بعض يوم من الأيام.' },
+  { cat:'future',  text:'ليلى الصغيرة اللي هتكمل حياتنا 💗' },
+  { cat:'simple',  text:'نتمشى مع بعض وقت الغروب بدون وجهة.' },
+  { cat:'travel',  text:'نشوف البحر مع بعض ونحس بالحرية.' },
+  { cat:'moment',  text:'أحضنك وقت ما بتكوني تعبانة وأخليكِ تحسي بالأمان.' },
+  { cat:'dream',   text:'نعيش قصتنا لأخرها… إحنا الاتنين. دايماً.' },
+];
+
+const STORAGE_KEY = 'malak_wishes';
+
+// ── STATE ──
+let wishes = [];
+
+const syncNote = document.getElementById('sync-note');
+const input    = document.getElementById('wish-input');
+const catSel   = document.getElementById('wish-cat');
+const addBtn   = document.getElementById('add-btn');
+const charN    = document.getElementById('char-n');
+const grid     = document.getElementById('wishes-grid');
+const countEl  = document.getElementById('wish-count');
+
+function setInputsEnabled(on){
+  input.disabled = !on;
+  addBtn.disabled = !on;
+}
+
+async function saveWishes(){
+  try {
+    const res = await window.storage.set(STORAGE_KEY, JSON.stringify(wishes), true);
+    if(!res) throw new Error('no result');
+    syncNote.textContent = 'محفوظة على السيرفر — هتلاقوها في أي وقت 💫';
+    syncNote.classList.remove('err');
+  } catch(e){
+    syncNote.textContent = 'مشكلة في الحفظ، جربوا تاني';
+    syncNote.classList.add('err');
+  }
+}
+
+function defaultWishesList(){
+  const base = Date.now() - DEFAULT_WISHES.length * 86400000;
+  return DEFAULT_WISHES.map((w,i) => ({
+    id: base + i*86400000,
+    cat: w.cat,
+    text: w.text,
+    date: new Date(base + i*86400000).toLocaleDateString('ar-EG')
+  }));
+}
+
+async function loadWishes(){
+  try {
+    const result = await window.storage.get(STORAGE_KEY, true);
+    if(result && result.value){
+      wishes = JSON.parse(result.value);
+    } else {
+      wishes = defaultWishesList();
+      await saveWishes();
+    }
+    syncNote.textContent = 'الأمنيات محفوظة — هتلاقوها من أي جهاز بنفس اللينك 💫';
+    syncNote.classList.remove('err');
+  } catch(e){
+    // key not found yet -> first run
+    wishes = defaultWishesList();
+    try { await saveWishes(); } catch(e2){}
+  }
+}
+
+// ── RENDER ──
+function renderAll(){
+  grid.innerHTML = '';
+  if(wishes.length === 0){
+    const em = document.createElement('div');
+    em.className = 'empty-state';
+    em.textContent = 'ابدأوا تكتبوا أمنياتكم مع بعض… 🌟';
+    grid.appendChild(em);
+  } else {
+    [...wishes].reverse().forEach((w,i) => addCard(w, i * 80));
+  }
+  countEl.textContent = wishes.length;
+}
+
+function addCard(w, delay=0){
+  const card = document.createElement('div');
+  card.className = 'wish-card';
+  card.dataset.cat = w.cat;
+  card.dataset.id  = w.id;
+  card.style.animationDelay = delay + 'ms';
+
+  const cfg = CAT[w.cat] || CAT.dream;
+
+  card.innerHTML = `
+    <span class="wish-cat-tag">${cfg.icon} ${cfg.label}</span>
+    <span class="wish-icon">${cfg.icon}</span>
+    <p class="wish-text">${escHtml(w.text)}</p>
+    <div class="wish-footer">
+      <span class="wish-date">${w.date}</span>
+      <button class="wish-delete" title="حذف">✕</button>
+    </div>
+  `;
+
+  card.querySelector('.wish-delete').addEventListener('click', () => deleteWish(w.id));
+  grid.insertBefore(card, grid.firstChild);
+}
+
+async function deleteWish(id){
+  wishes = wishes.filter(w => w.id !== id);
+  renderAll();
+  await saveWishes();
+}
+
+function escHtml(t){
+  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ── ADD WISH ──
+input.addEventListener('input', () => { charN.textContent = input.value.length; });
+
+async function addWish(){
+  const text = input.value.trim();
+  if(!text) return;
+
+  const w = {
+    id:   Date.now(),
+    cat:  catSel.value,
+    text,
+    date: new Date().toLocaleDateString('ar-EG'),
+  };
+  wishes.push(w);
+
+  const em = grid.querySelector('.empty-state');
+  if(em) em.remove();
+
+  addCard(w);
+  countEl.textContent = wishes.length;
+
+  input.value = '';
+  charN.textContent = '0';
+  spawnStars();
+
+  await saveWishes();
+}
+
+addBtn.addEventListener('click', addWish);
+input.addEventListener('keydown', e => {
+  if((e.ctrlKey||e.metaKey) && e.key==='Enter'){ e.preventDefault(); addWish(); }
+});
+
+// ── STARS FLOAT ──
+function spawnStars(){
+  const s=['🌟','💗','✨','⭐','🌙'];
+  for(let i=0;i<14;i++){
+    setTimeout(()=>{
+      const h=document.createElement('div');h.className='float-p';
+      h.textContent=s[Math.floor(Math.random()*s.length)];
+      h.style.cssText+=`left:${10+Math.random()*80}vw;font-size:${.8+Math.random()*1.1}rem;animation-duration:${2.2+Math.random()*2.2}s;`;
+      document.body.appendChild(h);setTimeout(()=>h.remove(),5000);
+    },i*140);
+  }
+}
+
+// ── INIT ──
+(async function init(){
+  await loadWishes();
+  renderAll();
+  setInputsEnabled(true);
+})();
+</script>
+</body>
+</html>
